@@ -1,0 +1,21 @@
+Creating retrieval dataset
+len of train_dataset: 10000
+len of coco val: 5000
+Creating model
+Start training
+Train Epoch: [0]  [ 0/78]  eta: 0:08:58  lr: 0.000010  lr_temp_net: 0.00000100  loss_ita: 0.2428  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 6.9080  data: 0.4598  max mem: 9257
+Train Epoch: [0]  [50/78]  eta: 0:00:11  lr: 0.000010  lr_temp_net: 0.00000100  loss_ita: 0.2160  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2974  data: 0.0001  max mem: 9257
+Train Epoch: [0]  [77/78]  eta: 0:00:00  lr: 0.000010  lr_temp_net: 0.00000100  loss_ita: 0.1856  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2967  data: 0.0001  max mem: 9257
+Train Epoch: [0] Total time: 0:00:29 (0.3826 s / it)
+Averaged stats: lr: 0.0000  lr_temp_net: 0.0000  loss_ita: 0.2048  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000
+Train Epoch: [1]  [ 0/78]  eta: 0:00:53  lr: 0.075000  lr_temp_net: 0.00750003  loss_ita: 0.1442  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.6846  data: 0.3833  max mem: 9257
+Train Epoch: [1]  [50/78]  eta: 0:00:08  lr: 0.075000  lr_temp_net: 0.00750003  loss_ita: 0.0015  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2975  data: 0.0001  max mem: 9257
+Train Epoch: [1]  [77/78]  eta: 0:00:00  lr: 0.075000  lr_temp_net: 0.00750003  loss_ita: 0.0005  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2969  data: 0.0001  max mem: 9257
+Train Epoch: [1] Total time: 0:00:23 (0.3030 s / it)
+Averaged stats: lr: 0.0750  lr_temp_net: 0.0075  loss_ita: 0.0212  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000
+Train Epoch: [2]  [ 0/78]  eta: 0:00:54  lr: 0.025001  lr_temp_net: 0.00250008  loss_ita: 0.0010  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.6998  data: 0.3986  max mem: 9257
+Train Epoch: [2]  [50/78]  eta: 0:00:08  lr: 0.025001  lr_temp_net: 0.00250008  loss_ita: 0.0004  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2976  data: 0.0001  max mem: 9257
+Train Epoch: [2]  [77/78]  eta: 0:00:00  lr: 0.025001  lr_temp_net: 0.00250008  loss_ita: 0.0002  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000  time: 0.2967  data: 0.0001  max mem: 9257
+Train Epoch: [2] Total time: 0:00:23 (0.3029 s / it)
+Averaged stats: lr: 0.0250  lr_temp_net: 0.0025  loss_ita: 0.0005  avg_image_tau: 0.0000  avg_text_tau: 0.0000  cur_eta: 0.0000  grad_tau_image: 0.0000  grad_tau_text: 0.0000  b_I: 0.0000  b_T: 0.0000  v: 0.0000  lamda: 0.0000  weights_image_pos: 0.0000  weights_text_pos: 0.0000
+Training time 0:01:17

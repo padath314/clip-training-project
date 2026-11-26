@@ -1,0 +1,12 @@
+Cosine annealing scheduler will have no effect on the learning rate since t_initial = t_mul = eta_mul = 1.
+Creating retrieval dataset
+len of train_dataset: 2000
+len of coco val: 500
+Creating model
+load checkpoint from output/smoke/checkpoint_1.pth
+Start training
+Computing features for evaluation...
+Evaluation time 0:00:04
+coco val: {'txt_r1': 0.2, 'txt_r5': 1.8, 'txt_r10': 2.6, 'txt_r_mean': 1.5333333333333332, 'img_r1': 0.07996801279488205, 'img_r5': 0.8796481407437026, 'img_r10': 1.879248300679728, 'img_r_mean': 0.9462881514061042, 'r_mean': 1.2398107423697187}
+zeroshot: {'zeroshot_top1': 0.0, 'zeroshot_top3': 0.0, 'zeroshot_top5': 0.3, 'zeroshot_top10': 0.5}
+Training time 0:00:32

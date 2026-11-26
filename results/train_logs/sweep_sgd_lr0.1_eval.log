@@ -1,0 +1,7 @@
+Creating retrieval dataset
+len of train_dataset: 10000
+len of coco val: 5000
+Creating model
+load checkpoint from output/sweep_sgd_lr0.1/checkpoint_3.pth
+Start training
+Computing features for evaluation...
