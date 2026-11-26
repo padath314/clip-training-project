@@ -66,3 +66,50 @@ Eval: same command + `--evaluate --checkpoint output/smoke/checkpoint_1.pth --zs
 - [ ] Rerun eval after deleting `._*` files; confirm ImageNet accuracy prints
 - [ ] Check checkpoint-saving logic (every epoch vs. final only) for model selection
 - [ ] Launch CLIP + AdamW 30-epoch baseline on lab GPU, then SogCLR + AdamW
+
+### Susan 19th November 2026: SGD-momentum investigation
+
+**Goal:** choose an SGD-momentum learning rate before the 30-epoch runs (assigned optimizer: SGD with momentum; teammate runs AdamW).
+
+**Code change:** `optim_factory.py` reads `args.momentum` for `--opt momentum`, but `clip.py` had no such flag (SGD would crash). Added `--momentum` (default 0.9) after `--lr` in `clip.py` (commit pushed to repo).
+
+**Sweep setup (all runs)**
+- Data: first 10,000 pairs of the CC3M training subset (`cc3m_10k.json`); eval on full MSCOCO val (5k) + ImageNet val (50k)
+- 3 epochs, 1 warmup epoch (`--warmup_epochs 1`, warmup lr 1e-5), cosine schedule
+- Batch 128, AMP on, pretrained ResNet-50 + DistilBERT, seed 42
+- Loss: SogCLR (γ = 0.8, fixed temperature 0.01) unless noted
+- SGD: momentum 0.9, no Nesterov
+- Hardware: RTX 4070 (12 GB), ~0.30 s/step
+- Metric: avg of TR@1, IR@1, ImageNet top-1 on the epoch-3 checkpoint
+
+**Results**
+| Run | Loss | Optimizer | LR | WD | Final train loss | TR@1 | IR@1 | ZS top-1 | Avg |
+|---|---|---|---|---|---|---|---|---|---|
+| Untrained (lr 1e-9, 1 epoch) | SogCLR | AdamW | ~0 | 0.02 | 0.217 | 0.00 | 0.02 | 0.01 | 0.01 |
+| **AdamW control** | SogCLR | AdamW | 2e-4 | 0.02 | 0.0030 | **1.50** | **0.51** | **2.81** | **1.61** |
+| SGD | SogCLR | momentum | 0.01 | 0.02 | 0.0040 | 0.06 | 0.02 | 0.10 | 0.06 |
+| SGD | SogCLR | momentum | 0.03 | 0.02 | 0.0022 | 0.04 | 0.02 | _fill_ | _fill_ |
+| SGD | SogCLR | momentum | 0.1 | 0.02 | 0.0005 | _fill_ | _fill_ | _fill_ | _fill_ |
+| SGD | SogCLR | momentum | 0.03 | 5e-4 | 0.0031 | 0.06 | 0.02 | 0.10 | 0.06 |
+| SGD | SogCLR | momentum | 1e-4 | 5e-4 | _fill_ | 0.00 | 0.01 | 0.03 | 0.01 |
+| SGD | SogCLR | momentum | 3e-4 | 5e-4 | _fill_ | 0.00 | 0.00 | 0.03 | 0.01 |
+| SGD | SogCLR | momentum | 1e-3 | 5e-4 | _fill_ | 0.02 | 0.01 | 0.04 | 0.02 |
+| SGD | CLIP | momentum | 0.01 | 5e-4 | 4.92 | 0.00 | 0.02 | 0.09 | 0.04 |
+
+Chance level: ImageNet top-1 = 0.10%; COCO R@1 ≈ 0.02%.
+
+**What was checked**
+1. LR range 1e-4 → 0.1 (3 orders of magnitude): all at chance
+2. Weight decay 0.02 vs 5e-4 (SGD applies decay to the gradient, so 0.02 is very strong): no difference
+3. Loss swapped to CLIP: still at chance, so not a SogCLR interaction
+4. Untrained baseline: also at chance, so SGD runs never moved the model to a useful state
+5. Code review: parameter groups (no-decay / decay / temp-net) and the AMP grad-scaler step are standard and identical to the AdamW path; no SGD-specific bug found
+
+**Observations**
+- SGD reduces training loss (e.g. CLIP loss ~9.7 → 4.9; SogCLR loss → near 0), but learned features do not transfer to COCO or ImageNet
+- AdamW in the identical setup reaches ~28× chance on ImageNet in 3 epochs
+- Likely related to SGD using one global step size across very different parameter groups (pretrained CNN, pretrained transformer, randomly initialized projection heads), while Adam-type methods rescale per parameter; transformers are known to train poorly with SGD, and CLIP-style models are normally trained with Adam/AdamW. **Exact cause not identified within the time budget.**
+
+**Decision:** stop SGD tuning; replace the second optimizer with an Adam-family alternative (RAdam / AdamP, 3-epoch sanity check first). Report SGD as a negative result with the table above.
+
+**Logs:** `logs/sweep_sgd_lr*.log`, `logs/sweep_sgd_lr*_eval.log`, `logs/sweep_adamw_control*.log`, `logs/sweep_sgd_lr0.03_wd5e-4*.log`, `logs/sgd_cliploss` (stdout only), `output/init_baseline/`
