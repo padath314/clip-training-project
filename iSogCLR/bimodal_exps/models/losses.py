@@ -185,7 +185,7 @@ class iSogCLR_New_Loss(nn.Module):
 
         self.use_temp_net = use_temp_net
 
-        self.eta_init = 1e-5  
+        self.eta_init = float(__import__('os').environ.get('ISOGCLR_ETA', '1e-5'))  
 
         if self.use_temp_net:
             self.image_temp_gen = TempGenerator(feature_dim=feature_dim, M=256, tau_min=self.tau_min, tau_max=self.tau_max).cuda()
@@ -200,6 +200,13 @@ class iSogCLR_New_Loss(nn.Module):
 
 
     def forward(self, image_features, text_features, image_ids, text_ids, epoch, max_epoch):
+        _gs = __import__('os').environ.get('ISOGCLR_GAMMA_START')
+        if _gs is not None:
+            _ge = float(__import__('os').environ.get('ISOGCLR_GAMMA_END', self.gamma))
+            self.gamma = float(_gs) + (_ge - float(_gs)) * (epoch / max(max_epoch - 1, 1))
+            if getattr(self, '_last_ep', None) != epoch:
+                print(f'[gamma schedule] epoch {epoch} gamma {self.gamma:.3f}', flush=True)
+                self._last_ep = epoch
         
         #Inputs:
         #    image_features, text_features is l2-normalized tensor
