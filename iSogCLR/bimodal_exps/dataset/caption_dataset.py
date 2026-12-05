@@ -45,6 +45,12 @@ class re_train_dataset(Dataset):
             image = torchvision.transforms.ToTensor()(image)
         
         caption = pre_caption(ann['caption'], self.max_words) 
+        _p = float(__import__('os').environ.get('CAPTION_DROPOUT', '0'))
+        if _p > 0:
+            _rnd = __import__('random')
+            _w = caption.split(' ')
+            _keep = [w for w in _w if _rnd.random() >= _p]
+            caption = ' '.join(_keep) if _keep else _w[_rnd.randrange(len(_w))]
 
         return image, caption, self.img_ids[ann['image_id']], index
     
