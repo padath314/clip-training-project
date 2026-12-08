@@ -203,7 +203,11 @@ class iSogCLR_New_Loss(nn.Module):
         _gs = __import__('os').environ.get('ISOGCLR_GAMMA_START')
         if _gs is not None:
             _ge = float(__import__('os').environ.get('ISOGCLR_GAMMA_END', self.gamma))
-            self.gamma = float(_gs) + (_ge - float(_gs)) * (epoch / max(max_epoch - 1, 1))
+            _E = int(__import__('os').environ.get('ISOGCLR_GAMMA_EPOCHS', max_epoch))
+            _p = min(epoch / max(_E - 1, 1), 1.0)
+            if __import__('os').environ.get('ISOGCLR_GAMMA_SHAPE', 'linear') == 'cosine':
+                _p = 0.5 * (1 - __import__('math').cos(__import__('math').pi * _p))
+            self.gamma = float(_gs) + (_ge - float(_gs)) * _p
             if getattr(self, '_last_ep', None) != epoch:
                 print(f'[gamma schedule] epoch {epoch} gamma {self.gamma:.3f}', flush=True)
                 self._last_ep = epoch
