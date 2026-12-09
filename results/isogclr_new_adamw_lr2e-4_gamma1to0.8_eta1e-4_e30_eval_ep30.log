@@ -1,0 +1,11 @@
+Creating retrieval dataset
+len of train_dataset: 100000
+len of coco val: 5000
+Creating model
+load checkpoint from output/isogclr_new_adamw_lr2e-4_gamma1to0.8_eta1e-4_e30/checkpoint_30.pth
+Start training
+Computing features for evaluation...
+Evaluation time 0:00:16
+coco val: {'txt_r1': 14.78, 'txt_r5': 34.34, 'txt_r10': 46.64, 'txt_r_mean': 31.92, 'img_r1': 11.155983845815506, 'img_r5': 27.682034467591667, 'img_r10': 38.290215522411934, 'img_r_mean': 25.70941127860637, 'r_mean': 28.814705639303185}
+zeroshot: {'zeroshot_top1': 28.582, 'zeroshot_top3': 41.524, 'zeroshot_top5': 47.128, 'zeroshot_top10': 54.214}
+Training time 0:01:57

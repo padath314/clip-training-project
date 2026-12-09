@@ -75,6 +75,10 @@ def create_optimizer(args, model, filter_bias_and_bn=True):
     elif opt_lower == 'momentum':
         opt_args.pop('eps', None)
         optimizer = optim.SGD(parameters, momentum=args.momentum, nesterov=False, **opt_args)
+    elif opt_lower == 'lion':
+        opt_args.pop('eps', None)
+        from lion_pytorch import Lion
+        optimizer = Lion(parameters, **opt_args)
     elif opt_lower == 'adam':
         optimizer = optim.Adam(parameters, **opt_args)
     elif opt_lower == 'adamw':
