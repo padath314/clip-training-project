@@ -1,0 +1,3 @@
+len of coco val: 5000
+coco val: {'txt_r1': 13.94, 'txt_r5': 33.96, 'txt_r10': 45.84, 'txt_r_mean': 31.24666666666667, 'img_r1': 10.704146507257388, 'img_r5': 27.47410932064457, 'img_r10': 37.81838538126274, 'img_r_mean': 25.33221373638823, 'r_mean': 28.289440201527448}
+zeroshot: {'zeroshot_top1': 27.606, 'zeroshot_top3': 40.868, 'zeroshot_top5': 46.432, 'zeroshot_top10': 53.442}
