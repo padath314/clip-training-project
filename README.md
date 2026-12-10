@@ -131,6 +131,7 @@ scripts/
   plot_gamma_gain.py      figure of the gain from annealing gamma
   plot_optimizer_comparison.py  figure comparing AdamW and AdamP
   make_smoke.py           build a small subset for quick pipeline tests
+  optimizer_screening.py  3-epoch optimizer screen (AdamP, AdamW, Lion, Adam, RMSprop)
 figures/                  figures made by the plot scripts
 notebooks/
   kaggle_*_adamw.ipynb    Nivriti's AdamW runs on Kaggle (one per loss)
