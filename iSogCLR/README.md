@@ -1,3 +1,8 @@
+> **Note:** This folder is the course starter code
+> ([xywei00/csce689_iSogCLR](https://github.com/xywei00/csce689_iSogCLR), branch `project`),
+> with a few changes marked `[team change]` in the source. For how we ran our
+> experiments, see the [main README](../README.md).
+
 # iSogCLR PyTorch Implementation
 
 In this repo, we show how to train a self-supervised model by using Global Contrastive Loss (GCL) on a widely used bimodal image-text dataset [CC3M](https://ai.google.com/research/ConceptualCaptions/download).

@@ -3,6 +3,7 @@
 """
 
 import math
+import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -185,7 +186,11 @@ class iSogCLR_New_Loss(nn.Module):
 
         self.use_temp_net = use_temp_net
 
-        self.eta_init = float(__import__('os').environ.get('ISOGCLR_ETA', '1e-5'))  
+        # [team change] Step size for the per-sample temperature updates.
+        # The course code hard-coded 1e-5 here (the --eta_init flag is not
+        # passed to this class). Set ISOGCLR_ETA to change it, e.g. 1e-4 for
+        # our final model. The default keeps the original behaviour.
+        self.eta_init = float(os.environ.get('ISOGCLR_ETA', '1e-5'))
 
         if self.use_temp_net:
             self.image_temp_gen = TempGenerator(feature_dim=feature_dim, M=256, tau_min=self.tau_min, tau_max=self.tau_max).cuda()
@@ -200,14 +205,22 @@ class iSogCLR_New_Loss(nn.Module):
 
 
     def forward(self, image_features, text_features, image_ids, text_ids, epoch, max_epoch):
-        _gs = __import__('os').environ.get('ISOGCLR_GAMMA_START')
-        if _gs is not None:
-            _ge = float(__import__('os').environ.get('ISOGCLR_GAMMA_END', self.gamma))
-            _E = int(__import__('os').environ.get('ISOGCLR_GAMMA_EPOCHS', max_epoch))
-            _p = min(epoch / max(_E - 1, 1), 1.0)
-            if __import__('os').environ.get('ISOGCLR_GAMMA_SHAPE', 'linear') == 'cosine':
-                _p = 0.5 * (1 - __import__('math').cos(__import__('math').pi * _p))
-            self.gamma = float(_gs) + (_ge - float(_gs)) * _p
+        # [team change] Optional schedule for the moving-average coefficient
+        # gamma (inspired by FastCLIP). Off unless ISOGCLR_GAMMA_START is set.
+        #   ISOGCLR_GAMMA_START   gamma at epoch 0 (we used 1.0)
+        #   ISOGCLR_GAMMA_END     gamma at the end of the decay (always set it: the
+        #                         fallback reads self.gamma, which this block overwrites)
+        #   ISOGCLR_GAMMA_EPOCHS  epochs to decay over (default: all epochs)
+        #   ISOGCLR_GAMMA_SHAPE   'linear' (default) or 'cosine'
+        gamma_start = os.environ.get('ISOGCLR_GAMMA_START')
+        if gamma_start is not None:
+            gamma_start = float(gamma_start)
+            gamma_end = float(os.environ.get('ISOGCLR_GAMMA_END', self.gamma))
+            decay_epochs = int(os.environ.get('ISOGCLR_GAMMA_EPOCHS', max_epoch))
+            progress = min(epoch / max(decay_epochs - 1, 1), 1.0)
+            if os.environ.get('ISOGCLR_GAMMA_SHAPE', 'linear') == 'cosine':
+                progress = 0.5 * (1 - math.cos(math.pi * progress))
+            self.gamma = gamma_start + (gamma_end - gamma_start) * progress
             if getattr(self, '_last_ep', None) != epoch:
                 print(f'[gamma schedule] epoch {epoch} gamma {self.gamma:.3f}', flush=True)
                 self._last_ep = epoch

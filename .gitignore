@@ -16,4 +16,4 @@ output/
 *.pt
 wandb/
 logs/*.log
-env.sh
+slide_examples/
