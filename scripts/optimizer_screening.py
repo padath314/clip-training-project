@@ -6,10 +6,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO = Path('/home/ashwin/SUSAN_TEMP/clip-training-project')
+REPO = Path(__file__).resolve().parent.parent  # repository root
 DATA = REPO / 'datasets'
-OUTPUT = REPO / 'five_optimizer_screening'
-OUTPUT.mkdir(exist_ok=True)
+OUTPUT = REPO / 'results' / 'screening'
+OUTPUT.mkdir(parents=True, exist_ok=True)
 assert torch.cuda.is_available(), 'Run with the CUDA-enabled CPython interpreter.'
 print(sys.executable, torch.__version__, torch.cuda.get_device_name(0))
 print('VRAM GiB:', torch.cuda.get_device_properties(0).total_memory / 2**30)
