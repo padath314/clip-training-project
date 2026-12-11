@@ -97,6 +97,12 @@ Paths are relative to `iSogCLR/bimodal_exps/`.
 All 30-epoch validation results, from `results/*_eval_ep30.log`. Reproduce the
 table with `python scripts/summarize_results.py`.
 
+The three plain AdamW baselines (CLIP, SogCLR, iSogCLR + AdamW) are Nivriti's
+runs on a Kaggle Tesla T4; their logs in `results/` are extracted from
+`notebooks/kaggle_*_adamw.ipynb`. All other runs used an RTX 4070, so the later
+experiments differ from their AdamW baseline in hardware as well as in the
+setting being tested.
+
 | Run | I→T R@1 | T→I R@1 | ImageNet | Avg |
 |---|---|---|---|---|
 | iSogCLR + AdamW, γ 1.0→0.8, η 1e-4 (**final**) | 14.78 | 11.16 | 28.58 | **18.17** |
@@ -104,7 +110,7 @@ table with `python scripts/summarize_results.py`.
 | iSogCLR + AdamW, γ 1.0→0.8, ρ 4 | 14.20 | 10.88 | 27.72 | 17.60 |
 | iSogCLR + AdamW, γ 1.0→0.8 | 14.14 | 10.74 | 27.38 | 17.42 |
 | iSogCLR + AdamP, γ 1.0→0.8 | 14.00 | 10.85 | 27.15 | 17.33 |
-| iSogCLR + AdamW | 14.04 | 10.80 | 26.45 | 17.10 |
+| iSogCLR + AdamW | 14.40 | 10.65 | 26.35 | 17.13 |
 | iSogCLR + AdamP | 14.10 | 10.77 | 26.17 | 17.01 |
 | iSogCLR + AdamW, γ 1.0→0.5 | 13.58 | 10.59 | 26.85 | 17.01 |
 | iSogCLR + AdamW, γ 1.0→0.8, dropout 0.2 | 14.30 | 10.30 | 26.35 | 16.98 |
@@ -112,9 +118,9 @@ table with `python scripts/summarize_results.py`.
 | iSogCLR + AdamW, dropout 0.2 | 13.82 | 10.46 | 25.41 | 16.57 |
 | iSogCLR + AdamW, γ 1.0→0.8, lr 3e-4 | 13.12 | 10.03 | 25.90 | 16.35 |
 | SogCLR + AdamP | 13.70 | 10.42 | 24.41 | 16.18 |
-| SogCLR + AdamW | 13.06 | 10.52 | 24.69 | 16.09 |
+| SogCLR + AdamW | 13.34 | 10.42 | 24.68 | 16.15 |
 | CLIP + AdamW, learnable τ | 12.56 | 9.33 | 22.81 | 14.90 |
-| CLIP + AdamW | 12.04 | 9.50 | 21.74 | 14.43 |
+| CLIP + AdamW | 12.44 | 9.39 | 21.76 | 14.53 |
 | CLIP + AdamP | 12.28 | 9.14 | 21.19 | 14.20 |
 
 Each setting was run once (seed 42).
@@ -127,20 +133,21 @@ iSogCLR/                  course code (branch `project` of xywei00/csce689_iSogC
 scripts/
   evaluate.sh             evaluate a checkpoint on MSCOCO + ImageNet
   summarize_results.py    print the results table from results/
-  plot_report_curves.py   validation and training curves for the report
+  plot_report_curves.py   training curve of the iSogCLR baseline vs the final model
   plot_gamma_gain.py      figure of the gain from annealing gamma
   plot_optimizer_comparison.py  figure comparing AdamW and AdamP
   make_smoke.py           build a small subset for quick pipeline tests
   optimizer_screening.py  3-epoch optimizer screen (AdamP, AdamW, Lion, Adam, RMSprop)
 figures/                  figures made by the plot scripts
 notebooks/
-  kaggle_*_adamw.ipynb    Nivriti's AdamW runs on Kaggle (one per loss)
+  kaggle_*_adamw.ipynb    Nivriti's AdamW baseline runs on Kaggle (one per loss)
   faster_hprc_setup.ipynb setup notebook for TAMU FASTER
   course_starter_sogclr.ipynb  the course's starter notebook
 results/
   *_args.json, *_eval_ep30.log  arguments and epoch-30 scores for every run
+                          (no args.json for the three Kaggle AdamW baselines)
   train_logs/             full training logs, the SGD sweep, and smoke tests
-  val_curves/             scores at epochs 5–25 for the baseline and final model
+  val_curves/             scores at epochs 5–25 for the final model
   screening/              3-epoch optimizer screening (AdamP, AdamW, Lion, Adam, RMSprop)
 docs/experiment_log.md    dated log of what we ran and why
 ```
