@@ -8,7 +8,7 @@
 #   isogclr_new (default). Our final model is isogclr_new.
 #
 # Example:
-#   ./scripts/evaluate.sh final_model_isogclr_gamma1to0.8_eta1e-4.pth
+#   ./scripts/evaluate.sh final_18.17_isogclr_gamma1to0.8_eta1e-4.pth
 set -e
 CKPT=${1:?usage: scripts/evaluate.sh <checkpoint.pth> [loss]}
 LOSS=${2:-isogclr_new}
