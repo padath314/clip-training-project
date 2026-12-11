@@ -133,6 +133,7 @@ iSogCLR/                  course code (branch `project` of xywei00/csce689_iSogC
 scripts/
   evaluate.sh             evaluate a checkpoint on MSCOCO + ImageNet
   summarize_results.py    print the results table from results/
+  extract_kaggle_logs.py  write logs for Nivriti's AdamW baselines from her notebooks
   plot_report_curves.py   training curve of the iSogCLR baseline vs the final model
   plot_gamma_gain.py      figure of the gain from annealing gamma
   plot_optimizer_comparison.py  figure comparing AdamW and AdamP
