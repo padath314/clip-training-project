@@ -43,6 +43,25 @@ and evaluate any checkpoint with:
 ./scripts/evaluate.sh path/to/checkpoint_30.pth isogclr_new
 ```
 
+### Evaluating our model (for graders)
+
+1. Download `final_18.17_isogclr_gamma1to0.8_eta1e-4.pth` (link above) and check
+   `shasum -a 256` matches the hash above.
+2. Follow **Setup** below (environment, data, `source env.sh`).
+3. Run `./scripts/evaluate.sh final_18.17_isogclr_gamma1to0.8_eta1e-4.pth isogclr_new`.
+
+On the provided validation sets this prints I→T R@1 14.78, T→I R@1 11.16 and
+ImageNet top-1 28.58 (average 18.17). Scores near zero mean the checkpoint did
+not load: `clip.py` loads weights with `strict=False`, so a wrong file fails
+silently.
+
+The model uses the course code's default architecture (ResNet-50 + DistilBERT,
+`--embed_dim 256`, `--image_res 256`), and our changes only affect training, so
+the checkpoint also loads in the unmodified course code with
+`--evaluate --checkpoint <file>`. To evaluate on other data, change
+`args.val_coco_file` / `args.coco_image_root` (set near the end of
+`iSogCLR/bimodal_exps/clip.py`) and `--zs_datafolder`.
+
 ## Setup
 
 1. Clone this repository and install the course requirements
