@@ -21,7 +21,16 @@ step size η raised from 1e-5 to 1e-4.
 |---|---|---|---|
 | 14.78 | 11.16 | 28.58 | **18.17** |
 
-The checkpoint is not stored in this repository (it is about 350 MB). Train it with:
+**Download the trained checkpoint** (about 350 MB) from [Google Drive](https://drive.google.com/drive/folders/1Y95QcOds-_GEgMO7-UiuG9s8uXOzzE9s). Use `final_18.17_isogclr_gamma1to0.8_eta1e-4.pth`; the 17.42% file is the earlier model shown in our presentation. To download from the command line:
+
+```bash
+pip install gdown
+gdown --folder https://drive.google.com/drive/folders/1Y95QcOds-_GEgMO7-UiuG9s8uXOzzE9s
+```
+
+SHA-256 of the final checkpoint: `feab3c55facec28724f0a33d2a8d7cae09c177d6ead5b4f3400c604d10f24237`. The same file was submitted on Canvas.
+
+To train it from scratch instead:
 
 ```bash
 ISOGCLR_GAMMA_START=1.0 ISOGCLR_GAMMA_END=0.8 ISOGCLR_ETA=1e-4 \
